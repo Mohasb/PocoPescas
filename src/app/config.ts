@@ -12,8 +12,8 @@
  */
 export const APP_CONFIG = {
   supabase: {
-    url: '',
-    anonKey: ''
+    url: 'https://jgevimqypccrtqmugwnh.supabase.co',
+    anonKey: 'sb_publishable_BuNeMcESRmBH5272cIsgLw_B70j4Ji8'
   },
   /** Cada cuánto se refrescan los datos de la comunidad (ms) */
   communityRefreshMs: 60_000

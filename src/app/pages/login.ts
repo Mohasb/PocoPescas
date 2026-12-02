@@ -28,7 +28,7 @@ type Tab = 'login' | 'registro';
         } @else if (tab() === 'login') {
           <form (submit)="$event.preventDefault(); login()" autocomplete="on">
             <div class="field"><label for="lu">{{ auth.needsEmail ? 'Email' : 'Usuario' }}</label>
-              <input id="lu" [type]="auth.needsEmail ? 'email' : 'text'" [attr.autocomplete]="auth.needsEmail ? 'email' : 'username'" required
+              <input id="lu" type="text" autocapitalize="off" [attr.inputmode]="auth.needsEmail ? 'email' : null" [attr.autocomplete]="auth.needsEmail ? 'email' : 'username'" required
                 [value]="id()" (input)="id.set(val($event))" [placeholder]="auth.needsEmail ? 'tu@email.com' : 'tu usuario'"></div>
             <div class="field"><label for="lp">Contraseña</label>
               <input id="lp" type="password" autocomplete="current-password" required [value]="password()" (input)="password.set(val($event))"></div>

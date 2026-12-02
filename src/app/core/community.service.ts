@@ -24,8 +24,9 @@ export class CommunityService {
   readonly label = this.backend.label;
 
   readonly remoteUsers = resource({
-    params: () => ({ t: this.tick(), me: this.auth.user()?.username }),
-    loader: ({ params }) => (params.me ? this.backend.listUsers() : Promise.resolve([]))
+    params: () => ({ t: this.tick(), me: this.auth.user()?.username, demo: !!this.auth.user()?.demo }),
+    // El usuario demo es un entorno de pruebas aislado: no lee la nube (no tiene sesión en Supabase)
+    loader: ({ params }) => (params.me && !(params.demo && this.backend.kind === 'cloud') ? this.backend.listUsers() : Promise.resolve([]))
   });
 
   /** Todos los usuarios: yo (en vivo) + los demás */

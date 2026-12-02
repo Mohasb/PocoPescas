@@ -16,6 +16,11 @@ create table if not exists public.pocopescas_users (
 
 alter table public.pocopescas_users enable row level security;
 
+-- Los proyectos nuevos de Supabase no conceden permisos automáticos a las tablas
+-- creadas por SQL: se los damos a los usuarios con sesión (las políticas de abajo
+-- siguen limitando QUÉ filas puede ver o tocar cada uno).
+grant select, insert, update, delete on public.pocopescas_users to authenticated;
+
 drop policy if exists "pp_read"   on public.pocopescas_users;
 drop policy if exists "pp_insert" on public.pocopescas_users;
 drop policy if exists "pp_update" on public.pocopescas_users;
