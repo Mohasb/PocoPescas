@@ -45,7 +45,7 @@ export const NAV = [
         <header class="topbar">
           <a class="brand" routerLink="/inicio"><img src="img/icon.svg" alt=""><div class="brand-name">POCO<span>PESCAS</span></div></a>
           <div class="spacer"></div>
-          <button class="sync-pill" [attr.data-s]="store.sync()" [title]="syncTitle()" (click)="store.syncNow()">{{ syncText() }}</button>
+          <button class="sync-pill" [attr.data-s]="store.sync()" [title]="syncTitle()" (click)="store.syncNow()"><span class="sp-ico">{{ syncIcon() }}</span><span class="sp-txt">{{ syncLabel() }}</span></button>
           <button class="loc-pill" title="Cambiar ubicación" (click)="ui.locationPickerOpen.set(true)"><app-icon name="pin" [size]="16" /> <span>{{ store.activeLoc().name }}</span></button>
           <button class="btn btn-ghost btn-icon" title="Cambiar tema" (click)="toggleTheme()"><app-icon name="sun" [size]="18" /></button>
         </header>
@@ -100,6 +100,8 @@ export class Shell {
     error: ['⚠️ Sin conexión', 'No se pudo sincronizar. Tus datos están a salvo en el dispositivo. Toca para reintentar']
   };
   protected syncText = computed(() => Shell.SYNC[this.store.sync()][0]);
+  protected syncIcon = computed(() => this.syncText().split(' ')[0]);
+  protected syncLabel = computed(() => this.syncText().split(' ').slice(1).join(' '));
   protected syncTitle = computed(() => Shell.SYNC[this.store.sync()][1]);
 
   toggleTheme() { this.ui.setTheme(this.ui.isDark() ? 'light' : 'dark'); }
