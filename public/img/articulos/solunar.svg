@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1633"/>
+      <stop offset="1" stop-color="#25407a"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3466"/>
+      <stop offset="1" stop-color="#071531"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <path d="M120 470 A 480 380 0 0 1 1080 470" stroke="#ffffff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+  <!-- fases lunares: nueva, creciente, cuarto, gibosa, llena, gibosa, cuarto, menguante -->
+  <g>
+    <circle cx="160" cy="400" r="34" fill="#28375f" stroke="#cfd7ea" stroke-opacity=".4"/>
+    <g transform="translate(270 290)"><circle r="34" fill="#28375f"/><path d="M0 -34 A34 34 0 0 1 0 34 A20 34 0 0 0 0 -34Z" fill="#f6efcf"/></g>
+    <g transform="translate(400 210)"><circle r="34" fill="#28375f"/><path d="M0 -34 A34 34 0 0 1 0 34Z" fill="#f6efcf"/></g>
+    <g transform="translate(530 170)"><circle r="34" fill="#28375f"/><path d="M0 -34 A34 34 0 0 1 0 34 A20 34 0 0 1 0 -34Z" fill="#f6efcf"/></g>
+    <circle cx="660" cy="165" r="40" fill="#fbf5da"/><circle cx="660" cy="165" r="62" fill="#fbf5da" opacity=".15"/>
+    <g transform="translate(790 190)"><circle r="34" fill="#28375f"/><path d="M0 -34 A34 34 0 0 0 0 34 A20 34 0 0 0 0 -34Z" fill="#f6efcf"/></g>
+    <g transform="translate(920 250)"><circle r="34" fill="#28375f"/><path d="M0 -34 A34 34 0 0 0 0 34Z" fill="#f6efcf"/></g>
+    <g transform="translate(1030 350)"><circle r="34" fill="#28375f"/><path d="M0 -34 A34 34 0 0 0 0 34 A20 34 0 0 1 0 -34Z" fill="#f6efcf"/></g>
+  </g>
+  <rect y="470" width="1200" height="160" fill="url(#sea)"/>
+  <g stroke="#f6efcf" stroke-linecap="round" opacity=".5" stroke-width="3">
+    <line x1="630" y1="490" x2="690" y2="490"/><line x1="610" y1="515" x2="710" y2="515"/><line x1="640" y1="545" x2="680" y2="545"/>
+  </g>
+  <!-- pez saltando -->
+  <g transform="translate(300 470) rotate(-35)">
+    <path d="M-60 0 L -94 -28 Q -80 0 -94 28Z" fill="#ff7a3d"/>
+    <path d="M-66 0 C -40 -36 34 -38 60 -4 C 34 28 -40 32 -66 0Z" fill="#ffb347"/>
+    <circle cx="38" cy="-8" r="6" fill="#fff"/><circle cx="40" cy="-8" r="3" fill="#0a1633"/>
+  </g>
+  <g fill="#9fd3ee"><circle cx="250" cy="500" r="5"/><circle cx="350" cy="495" r="4"/><circle cx="230" cy="480" r="3"/></g>
+</svg>

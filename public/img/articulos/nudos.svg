@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e7c8"/>
+      <stop offset="1" stop-color="#e2c896"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="#d1b27a" opacity=".5"><circle cx="100" cy="80" r="3"/><circle cx="300" cy="520" r="4"/><circle cx="980" cy="120" r="3"/><circle cx="1100" cy="560" r="4"/><circle cx="640" cy="580" r="3"/></g>
+  <!-- cuerda con nudo -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-20 360 C 200 360 300 240 420 260 C 560 284 520 420 420 410 C 320 400 360 250 520 250 C 680 250 760 380 1220 330" stroke="#0b5c8a" stroke-width="30"/>
+    <path d="M-20 360 C 200 360 300 240 420 260 C 560 284 520 420 420 410 C 320 400 360 250 520 250 C 680 250 760 380 1220 330" stroke="#0e86b0" stroke-width="18" stroke-dasharray="10 14"/>
+  </g>
+  <!-- anzuelo -->
+  <g transform="translate(880 170)" fill="none" stroke="#5b6670" stroke-width="12" stroke-linecap="round">
+    <circle cx="0" cy="-60" r="16"/>
+    <path d="M0 -44 V 60 A 50 50 0 0 1 -100 60 V 30"/>
+    <path d="M-100 30 L -80 50" stroke-width="10"/>
+  </g>
+  <!-- sedal fino con palomar -->
+  <g fill="none" stroke="#ff6a2b" stroke-width="5" stroke-linecap="round">
+    <path d="M200 560 C 300 470 380 520 420 480 C 460 440 400 420 380 450 C 360 480 470 500 560 470 C 700 430 820 520 980 470"/>
+  </g>
+  <text x="80" y="140" font-family="'Baloo 2','Trebuchet MS',sans-serif" font-size="84" font-weight="800" fill="#0b5c8a" opacity=".9">NUDOS</text>
+</svg>

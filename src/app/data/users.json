@@ -1,0 +1,27 @@
+[
+  {
+    "username": "admin",
+    "password": "pocopescas",
+    "name": "Capitán Admin",
+    "avatar": "🎣"
+  },
+  {
+    "username": "demo",
+    "password": "demo",
+    "name": "Pescador Demo",
+    "avatar": "🐟",
+    "demo": true
+  },
+  {
+    "username": "pepe",
+    "password": "pepe",
+    "name": "Pepe Calamares",
+    "avatar": "🦑"
+  },
+  {
+    "username": "lucia",
+    "password": "lucia",
+    "name": "Lucía Spinning",
+    "avatar": "🐬"
+  }
+]
