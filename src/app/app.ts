@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
+import { filter } from 'rxjs';
 import { AnalyticsService } from './core/analytics.service';
 import { UiService } from './core/ui.service';
 import { Modal } from './shared/ui';
@@ -33,5 +35,19 @@ import { Modal } from './shared/ui';
 })
 export class App {
   protected ui = inject(UiService);
-  constructor() { inject(AnalyticsService).start(); }
+  private sw = inject(SwUpdate);
+
+  constructor() {
+    inject(AnalyticsService).start();
+    // App instalada (PWA): cuando se publica una versión nueva, se aplica sola
+    if (this.sw.isEnabled) {
+      this.sw.versionUpdates.pipe(filter((e): e is VersionReadyEvent => e.type === 'VERSION_READY')).subscribe(() => {
+        this.ui.toast('Nueva versión de POCOPESCAS. Actualizando… 🎣', 'ok');
+        setTimeout(() => document.location.reload(), 1200);
+      });
+      // Busca actualizaciones al volver a la app y cada 30 min
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this.sw.checkForUpdate().catch(() => undefined); });
+      setInterval(() => this.sw.checkForUpdate().catch(() => undefined), 30 * 60_000);
+    }
+  }
 }
