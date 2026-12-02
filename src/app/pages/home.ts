@@ -22,7 +22,7 @@ import { DayStrip, Periods, SunMoon, Timeline, WeatherMetrics } from '../shared/
   template: `
     <section class="hero" style="background-image:url(img/hero.svg)">
       <div class="hero-grid">
-        <app-gauge [score]="nowScore()" [light]="true" />
+        <app-gauge [score]="nowScore()" [light]="true" [loading]="wx.isLoading()" />
         <div>
           <h1>{{ hello }}, {{ firstName() }} {{ auth.user()?.avatar }}</h1>
           <div style="opacity:.85;font-weight:600">{{ today }} · {{ loc().name }}@if (targetName()) { · 🎯 {{ targetName() }} }</div>

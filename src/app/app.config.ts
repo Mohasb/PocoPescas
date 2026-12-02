@@ -31,6 +31,6 @@ export const appConfig: ApplicationConfig = {
     // Recupera la sesión guardada antes de arrancar el router
     provideAppInitializer(() => inject(AuthService).init()),
 
-    provideServiceWorker('ngsw-worker.js', { enabled: !isDevMode(), registrationStrategy: 'registerWhenStable:30000' })
+    provideServiceWorker('ngsw-worker.js', { enabled: !isDevMode(), registrationStrategy: 'registerImmediately' })
   ]
 };

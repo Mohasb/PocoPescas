@@ -61,15 +61,16 @@ export class Icon {
     <div class="gauge" [class.sm]="small()">
       <svg viewBox="0 0 100 100">
         <circle cx="50" cy="50" r="42" fill="none" [attr.stroke]="light() ? 'rgba(255,255,255,.25)' : 'var(--surface-2)'" stroke-width="9" />
-        <circle cx="50" cy="50" r="42" fill="none" [attr.stroke]="light() ? '#fff' : 'var(--primary-2)'" stroke-width="9" stroke-linecap="round" [attr.stroke-dasharray]="dash()" />
+        <circle cx="50" cy="50" r="42" fill="none" [attr.stroke]="light() ? '#fff' : 'var(--primary-2)'" stroke-width="9" stroke-linecap="round" [attr.stroke-dasharray]="loading() ? '0 999' : dash()" />
       </svg>
-      <div class="gauge-val"><div><div class="num">{{ rounded() }}</div><div class="lbl">{{ label() }}</div></div></div>
+      <div class="gauge-val"><div>@if (loading()) { <div class="num"><span class="spinner" style="width:30px;height:30px"></span></div><div class="lbl">Calculando</div> } @else { <div class="num">{{ rounded() }}</div><div class="lbl">{{ label() }}</div> }</div></div>
     </div>`
 })
 export class Gauge {
   readonly score = input(0);
   readonly light = input(false);
   readonly small = input(false);
+  readonly loading = input(false);
   protected rounded = computed(() => Math.round(this.score()));
   protected label = computed(() => levelText(this.score()));
   protected dash = computed(() => { const c = 2 * Math.PI * 42; return `${c * clamp(this.score(), 0, 100) / 100} ${c}`; });
