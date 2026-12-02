@@ -12,7 +12,7 @@ type Tab = 'login' | 'registro';
   selector: 'app-login',
   imports: [Icon],
   template: `
-    <div class="login" style="background-image:url(img/hero.svg)">
+    <div class="login" style="background-image:url(img/hero.svg);background-position:72% center">
       <div class="login-card" [class.shake]="shake()">
         <img class="logo" src="img/logo.svg" alt="POCOPESCAS">
         <p class="claim">Registra tus capturas, compite con tus amigos y pesca en el mejor momento.</p>
