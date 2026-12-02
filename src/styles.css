@@ -640,3 +640,21 @@ html, body { max-width: 100%; overflow-x: clip; }
   .gauge .lbl { font-size: .68rem; }
   .hero .hero-grid { gap: 14px; }
 }
+
+/* ---------- Safari / iPhone ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Safari da a los campos de fecha/hora un ancho mínimo propio que rompe las rejillas */
+input[type="date"], input[type="time"] { min-width: 0; max-width: 100%; display: block; -webkit-appearance: none; appearance: none; min-height: 2.6rem; }
+input::-webkit-date-and-time-value { text-align: left; }
+.toasts { width: max-content; max-width: calc(100vw - 32px); }
+.toast { max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+.bottom-nav { width: 100%; max-width: 100vw; }
+@media (max-width: 960px) {
+  /* iOS hace zoom (y aparece scroll lateral) al enfocar campos con letra < 16 px */
+  input, select, textarea { font-size: 16px; }
+}
+/* iOS 15 y anteriores no soportan overflow: clip */
+@supports not (overflow: clip) {
+  html { overflow-x: visible; }
+  body { overflow-x: hidden; }
+}
