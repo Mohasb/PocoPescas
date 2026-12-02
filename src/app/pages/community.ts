@@ -2,6 +2,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommunityService } from '../core/community.service';
+import { UiService } from '../core/ui.service';
 import { totalCatches } from '../core/store.service';
 import { fmtDate } from '../core/utils';
 import { SessionCard } from '../shared/session-card';
@@ -13,8 +14,11 @@ import { Icon, PhotoDirective, SpeciesArt } from '../shared/ui';
   template: `
     <div class="page-head">
       <div><h1>👥 Comunidad</h1><p>Las sesiones y capturas de todos los pescadores de POCOPESCAS.</p></div>
-      <button class="btn btn-ghost" (click)="community.refresh()" [disabled]="community.remoteUsers.isLoading()">
-        <app-icon name="refresh" [size]="16" /> {{ community.remoteUsers.isLoading() ? 'Actualizando…' : 'Actualizar' }}</button>
+      <div class="row">
+        <button class="btn btn-accent" (click)="invite()"><app-icon name="share" [size]="16" /> Invitar amigos</button>
+        <button class="btn btn-ghost" (click)="community.refresh()" [disabled]="community.remoteUsers.isLoading()">
+          <app-icon name="refresh" [size]="16" /> {{ community.remoteUsers.isLoading() ? 'Actualizando…' : 'Actualizar' }}</button>
+      </div>
     </div>
 
     @if (community.kind === 'local') {
@@ -73,7 +77,19 @@ export class CommunityPage {
   protected onlyCatches = signal(true);
   protected limit = signal(24);
 
+  private ui = inject(UiService);
+
   constructor() { this.community.refresh(); }
+
+  /** Comparte la web (WhatsApp, Telegram…): el enlace muestra la tarjeta de vista previa */
+  async invite() {
+    const url = location.origin + location.pathname;
+    const text = '🎣 Únete a POCOPESCAS: previsión de pesca, diario de capturas y competición. ¡A ver quién pesca más!';
+    try {
+      if (navigator.share) await navigator.share({ title: 'POCOPESCAS', text, url });
+      else { await navigator.clipboard.writeText(`${text}\n${url}`); this.ui.toast('Enlace copiado: pégalo en WhatsApp 📋', 'ok'); }
+    } catch { /* cancelado */ }
+  }
 
   protected people = computed(() => this.community.users().map(u => ({
     username: u.username, name: u.name, avatar: u.avatar,
