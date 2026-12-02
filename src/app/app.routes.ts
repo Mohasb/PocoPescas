@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, Routes, TitleStrategy } from '@angular/router';
-import { authGuard, loginGuard } from './core/auth.guard';
+import { adminGuard, authGuard, loginGuard } from './core/auth.guard';
 import { Shell } from './layout/shell';
 
 export const routes: Routes = [
@@ -26,6 +26,7 @@ export const routes: Routes = [
       { path: 'articulos', title: 'Artículos', loadComponent: () => import('./pages/articles').then(m => m.ArticlesPage) },
       { path: 'articulo/:id', title: 'Artículo', loadComponent: () => import('./pages/article').then(m => m.ArticlePage) },
       { path: 'equipo', title: 'Mi equipo', loadComponent: () => import('./pages/gear').then(m => m.GearPage) },
+      { path: 'admin', title: 'Administración', canActivate: [adminGuard], loadComponent: () => import('./pages/admin').then(m => m.AdminPage) },
       { path: 'perfil', title: 'Perfil', loadComponent: () => import('./pages/profile').then(m => m.ProfilePage) }
     ]
   },

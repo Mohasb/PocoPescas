@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { AnalyticsService } from './core/analytics.service';
 import { UiService } from './core/ui.service';
 import { Modal } from './shared/ui';
 
@@ -32,4 +33,5 @@ import { Modal } from './shared/ui';
 })
 export class App {
   protected ui = inject(UiService);
+  constructor() { inject(AnalyticsService).start(); }
 }

@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+import { AdminService } from './admin.service';
 import { AuthService } from './auth.service';
 import { CompetitionService } from './competition.service';
 import { withDemoData } from './seed';
@@ -21,6 +22,12 @@ export const authGuard: CanActivateFn = async () => {
     comp.loadExampleRivals();
   }
   return true;
+};
+
+/** Solo administradores (el servidor lo vuelve a comprobar en cada acción) */
+export const adminGuard: CanActivateFn = async () => {
+  const router = inject(Router);
+  return (await inject(AdminService).checkAdmin()) ? true : router.createUrlTree(['/inicio']);
 };
 
 export const loginGuard: CanActivateFn = () => (inject(AuthService).isLoggedIn() ? inject(Router).createUrlTree(['/inicio']) : true);

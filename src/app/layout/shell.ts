@@ -1,6 +1,7 @@
 /* Estructura principal: barra lateral, barra superior, navegación inferior (móvil) */
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AdminService } from '../core/admin.service';
 import { AuthService } from '../core/auth.service';
 import { StoreService } from '../core/store.service';
 import { UiService } from '../core/ui.service';
@@ -32,6 +33,7 @@ export const NAV = [
         @for (n of nav; track n.path) {
           <a class="nav-link" [routerLink]="n.path" routerLinkActive="active"><app-icon [name]="n.icon" /> {{ n.label }}</a>
         }
+        @if (admin.isAdmin()) { <a class="nav-link admin-link" routerLink="/admin" routerLinkActive="active"><app-icon name="user" /> Administración</a> }
         <div class="sidebar-foot">
           <div class="user-chip"><div class="avatar">{{ auth.user()?.avatar }}</div>
             <div><b>{{ auth.user()?.name }}</b><div class="muted small">&#64;{{ auth.user()?.username }}</div></div></div>
@@ -47,6 +49,12 @@ export const NAV = [
           <button class="loc-pill" title="Cambiar ubicación" (click)="ui.locationPickerOpen.set(true)"><app-icon name="pin" [size]="16" /> <span>{{ store.activeLoc().name }}</span></button>
           <button class="btn btn-ghost btn-icon" title="Cambiar tema" (click)="toggleTheme()"><app-icon name="sun" [size]="18" /></button>
         </header>
+        @if (announcement(); as a) {
+          <div class="announcement" [attr.data-level]="a.level">
+            <span>{{ a.level === 'aviso' ? '⚠️' : a.level === 'evento' ? '🎉' : '📣' }} {{ a.message }}</span>
+            <button class="btn btn-ghost btn-icon" title="Cerrar" (click)="dismiss(a.id)"><app-icon name="x" [size]="16" /></button>
+          </div>
+        }
         <main class="view"><router-outlet /></main>
       </div>
 
@@ -64,6 +72,7 @@ export const NAV = [
       <div class="sheet">
         <div class="grid">
           @for (n of moreNav; track n.path) { <a [routerLink]="n.path" (click)="more.set(false)"><app-icon [name]="n.icon" [size]="24" />{{ n.label }}</a> }
+          @if (admin.isAdmin()) { <a routerLink="/admin" (click)="more.set(false)"><app-icon name="user" [size]="24" />Admin</a> }
           <a href="" (click)="$event.preventDefault(); more.set(false); logout()"><app-icon name="logout" [size]="24" />Salir</a>
         </div>
       </div>
@@ -75,6 +84,10 @@ export class Shell {
   protected auth = inject(AuthService);
   protected store = inject(StoreService);
   protected ui = inject(UiService);
+  protected admin = inject(AdminService);
+  protected dismissed = signal<number>(+(localStorage.getItem('pp:annDismissed') || 0));
+  protected announcement = computed(() => { const a = this.admin.activeAnnouncement(); return a && a.id !== this.dismissed() ? a : null; });
+  dismiss(id: number) { localStorage.setItem('pp:annDismissed', String(id)); this.dismissed.set(id); }
   private router = inject(Router);
   protected nav = NAV;
   protected moreNav = NAV.filter(n => !['/inicio', '/prevision', '/competicion'].includes(n.path));

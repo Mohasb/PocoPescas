@@ -40,6 +40,18 @@ Si `src/app/config.ts` no tiene claves de Supabase, la app funciona igual pero *
 4. **Authentication → URL Configuration → Site URL**: la URL de GitHub Pages (`https://<usuario>.github.io/<repo>/`).
 5. **Project Settings → API**: copia *Project URL* y la clave *anon / publishable* en [`src/app/config.ts`](src/app/config.ts) y haz push. (Esa clave está pensada para ir en el navegador; la seguridad la ponen las políticas del paso 2.)
 
+## Administración y analíticas
+
+Panel en `#/admin`, visible solo para la cuenta administradora (tabla `pocopescas_admins`, que solo se modifica desde el SQL Editor de Supabase). Todas las acciones se verifican en la base de datos con `pocopescas_is_admin()`. Se instala con [`supabase/admin.sql`](supabase/admin.sql).
+
+- **Resumen:** usuarios, activos, altas, sesiones, capturas, visitas.
+- **Usuarios:** listado con email, alta y último acceso; bloquear/desbloquear (un bloqueado no puede publicar y desaparece de la comunidad) y eliminar cuenta con sus datos y fotos.
+- **Contenido:** moderación de sesiones y fotos de cualquier usuario.
+- **Anuncios:** avisos que ven todos los usuarios arriba de la app.
+- **Analíticas:** visitas por día y tipo (persona, persona que llega desde una IA, agente IA, navegador automatizado, buscador, bot), IAs detectadas, procedencia, páginas, países, dispositivos y últimas visitas. Sin cookies ni IPs y respetando «Do Not Track»; se guardan 180 días.
+
+**Límite:** los rastreadores de IA que solo descargan el HTML sin ejecutar JavaScript (GPTBot, ClaudeBot, PerplexityBot…) no son visibles desde GitHub Pages. Para verlos: dominio propio + Cloudflare (plan gratuito) delante de la web y su panel de *AI Crawl Control* / analíticas de bots.
+
 ## Competición
 
 Compiten automáticamente todos los usuarios de la comunidad. Puntos: 10 por pieza + 0,5 por cm + 20 por kg + 5 por pieza soltada + 15 por especie distinta del periodo. Además se pueden importar «tarjetas» (JSON) de alguien que no use la app.
