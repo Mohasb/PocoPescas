@@ -1,6 +1,6 @@
 /* Entrar / Crear cuenta */
-import { Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { AVATARS, USERNAME_RE } from '../core/auth/auth-provider';
 import { UiService } from '../core/ui.service';
@@ -10,12 +10,13 @@ type Tab = 'login' | 'registro';
 
 @Component({
   selector: 'app-login',
-  imports: [Icon],
+  imports: [Icon, RouterLink],
   template: `
     <div class="login" style="background-image:url(img/hero.svg);background-position:72% center">
       <div class="login-card" [class.shake]="shake()">
         <img class="logo" src="img/logo.svg" alt="POCOPESCAS">
-        <p class="claim">Registra tus capturas, compite con tus amigos y pesca en el mejor momento.</p>
+        @if (motivo()) { <div class="callout" style="margin-top:0">🎣 Crea una cuenta gratis (o entra) para <b>{{ motivo() }}</b>.</div> }
+        @else { <p class="claim">Registra tus capturas, compite con tus amigos y pesca en el mejor momento.</p> }
 
         <div class="tabs login-tabs" role="tablist">
           <button type="button" [class.active]="tab() === 'login'" (click)="go('login')">Entrar</button>
@@ -70,10 +71,15 @@ type Tab = 'login' | 'registro';
             </p>
           </form>
         }
+        <a class="guest-link" routerLink="/inicio">← Seguir sin cuenta: previsión, mapa, especies y artículos</a>
       </div>
     </div>`
 })
 export class LoginPage {
+  /** ?redirect=/ruta&motivo=texto (cuando una sección necesita cuenta) */
+  readonly redirect = input<string>();
+  readonly motivo = input<string>();
+  protected target = () => (this.redirect()?.startsWith('/') ? this.redirect()! : '/inicio');
   protected auth = inject(AuthService);
   private router = inject(Router);
   private ui = inject(UiService);
@@ -108,7 +114,7 @@ export class LoginPage {
     this.busy.set(true);
     try {
       const u = await this.auth.login(this.id(), this.password(), this.remember());
-      this.router.navigateByUrl('/inicio');
+      this.router.navigateByUrl(this.target());
       this.ui.toast(`¡Bienvenido a bordo, ${u.name}! 🎣`, 'ok');
     } catch (e) { this.fail((e as Error).message); }
     finally { this.busy.set(false); }
@@ -126,7 +132,7 @@ export class LoginPage {
     try {
       const res = await this.auth.register({ username: r.username(), name: r.name(), avatar: r.avatar(), email: r.email(), password: r.password() });
       if (res.needsConfirmation) { this.confirmEmail.set(r.email().trim()); return; }
-      this.router.navigateByUrl('/inicio');
+      this.router.navigateByUrl(this.target());
       this.ui.toast(`¡Cuenta creada! Bienvenido, ${r.name().trim()} 🎣`, 'ok');
     } catch (e) { this.fail((e as Error).message); }
     finally { this.busy.set(false); }

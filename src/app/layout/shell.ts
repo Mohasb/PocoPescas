@@ -35,9 +35,14 @@ export const NAV = [
         }
         @if (admin.isAdmin()) { <a class="nav-link admin-link" routerLink="/admin" routerLinkActive="active"><app-icon name="user" /> Administración</a> }
         <div class="sidebar-foot">
-          <div class="user-chip"><div class="avatar">{{ auth.user()?.avatar }}</div>
-            <div><b>{{ auth.user()?.name }}</b><div class="muted small">&#64;{{ auth.user()?.username }}</div></div></div>
-          <button class="btn btn-ghost btn-sm" style="width:100%" (click)="logout()"><app-icon name="logout" [size]="16" /> Cerrar sesión</button>
+          @if (auth.user(); as u) {
+            <div class="user-chip"><div class="avatar">{{ u.avatar }}</div>
+              <div><b>{{ u.name }}</b><div class="muted small">&#64;{{ u.username }}</div></div></div>
+            <button class="btn btn-ghost btn-sm" style="width:100%" (click)="logout()"><app-icon name="logout" [size]="16" /> Cerrar sesión</button>
+          } @else {
+            <p class="small muted" style="margin:0 4px 10px">Crea tu cuenta gratis para guardar tus capturas y competir con tus amigos.</p>
+            <a class="btn btn-primary btn-sm" style="width:100%" routerLink="/login">Entrar / Crear cuenta</a>
+          }
         </div>
       </aside>
 
@@ -45,7 +50,8 @@ export const NAV = [
         <header class="topbar">
           <a class="brand" routerLink="/inicio"><img src="img/icon.svg" alt=""><div class="brand-name">POCO<span>PESCAS</span></div></a>
           <div class="spacer"></div>
-          <button class="sync-pill" [attr.data-s]="store.sync()" [title]="syncTitle()" (click)="store.syncNow()"><span class="sp-ico">{{ syncIcon() }}</span><span class="sp-txt">{{ syncLabel() }}</span></button>
+          @if (auth.user()) { <button class="sync-pill" [attr.data-s]="store.sync()" [title]="syncTitle()" (click)="store.syncNow()"><span class="sp-ico">{{ syncIcon() }}</span><span class="sp-txt">{{ syncLabel() }}</span></button> }
+          @else { <a class="btn btn-primary btn-sm guest-login" routerLink="/login">Entrar</a> }
           <button class="loc-pill" title="Cambiar ubicación" (click)="ui.locationPickerOpen.set(true)"><app-icon name="pin" [size]="16" /> <span>{{ store.activeLoc().name }}</span></button>
           <button class="btn btn-ghost btn-icon" title="Cambiar tema" (click)="toggleTheme()"><app-icon name="sun" [size]="18" /></button>
         </header>
@@ -73,7 +79,8 @@ export const NAV = [
         <div class="grid">
           @for (n of moreNav; track n.path) { <a [routerLink]="n.path" (click)="more.set(false)"><app-icon [name]="n.icon" [size]="24" />{{ n.label }}</a> }
           @if (admin.isAdmin()) { <a routerLink="/admin" (click)="more.set(false)"><app-icon name="user" [size]="24" />Admin</a> }
-          <a href="" (click)="$event.preventDefault(); more.set(false); logout()"><app-icon name="logout" [size]="24" />Salir</a>
+          @if (auth.user()) { <a href="" (click)="$event.preventDefault(); more.set(false); logout()"><app-icon name="logout" [size]="24" />Salir</a> }
+          @else { <a routerLink="/login" (click)="more.set(false)"><app-icon name="user" [size]="24" />Entrar</a> }
         </div>
       </div>
     }
@@ -110,6 +117,6 @@ export class Shell {
     if (!(await this.ui.confirm('¿Cerrar sesión?', { ok: 'Salir' }))) return;
     await this.auth.logout();
     this.store.reset();
-    this.router.navigateByUrl('/login');
+    this.router.navigateByUrl('/inicio');
   }
 }

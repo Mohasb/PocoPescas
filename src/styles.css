@@ -658,3 +658,7 @@ input::-webkit-date-and-time-value { text-align: left; }
   html { overflow-x: visible; }
   body { overflow-x: hidden; }
 }
+
+/* ---------- Modo invitado ---------- */
+.guest-link { display: block; text-align: center; margin-top: 14px; font-weight: 700; font-size: .9rem; }
+.guest-login { flex: none; }

@@ -11,7 +11,7 @@ export class UiService {
   readonly confirmReq = signal<ConfirmReq | null>(null);
   readonly lightboxSrc = signal<string | null>(null);
   readonly locationPickerOpen = signal(false);
-  readonly theme = signal<Theme>((localStorage.getItem('pocopescas:theme') as Theme) || 'auto');
+  readonly theme = signal<Theme>((localStorage.getItem('pocopescas:theme') as Theme) || 'dark'); // oscuro por defecto
   private seq = 0;
 
   constructor() { this.applyTheme(this.theme()); }

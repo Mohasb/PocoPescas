@@ -27,6 +27,9 @@ export const normalizeData = (d: Partial<UserData> | null | undefined): UserData
 
 export const totalCatches = (s: Pick<Session, 'catches'>) => (s.catches || []).reduce((a, c) => a + (+c.count || 1), 0);
 
+/** Clave de datos del visitante sin cuenta (solo en este dispositivo, nunca se sube) */
+export const GUEST = '__invitado';
+
 export type SyncState = 'local' | 'syncing' | 'synced' | 'pending' | 'error';
 
 @Injectable({ providedIn: 'root' })
@@ -53,15 +56,15 @@ export class StoreService {
   }
 
   /** ¿Se sincroniza este usuario con la nube? (el usuario demo se queda en local) */
-  get remote() { return this.backend.kind === 'cloud' && !this.auth.user()?.demo; }
+  get remote() { const u = this.auth.user(); return this.backend.kind === 'cloud' && !!u && !u.demo; }
 
   /**
    * Carga los datos del usuario actual (lo llama el guard de rutas).
    * Devuelve true si es la primera carga de este usuario.
    */
   async ensureLoaded(): Promise<boolean> {
-    const u = this.auth.user()?.username ?? null;
-    if (!u || u === this.loadedFor) return false;
+    const u = this.auth.user()?.username ?? GUEST;
+    if (u === this.loadedFor) return false;
     this.loadedFor = u;
     this.data.set(normalizeData(readLocal(u)));
     this.sync.set(this.remote ? 'syncing' : 'local');

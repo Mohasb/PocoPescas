@@ -33,11 +33,16 @@ import { DayStrip, Periods, SunMoon, Timeline, WeatherMetrics } from '../shared/
             } @else { <span class="best">📡 Sin conexión: índice solo solunar · mejor {{ fallbackWindow() }}</span> }
           </div>
           <div class="hero-stats">
+            @if (auth.user()) {
             <div><small>Sesiones</small>{{ store.data().sessions.length }}</div>
             <div><small>Capturas</small>{{ store.totalCatchCount() }}</div>
             <div><small>Especies</small>{{ speciesCount() }}</div>
             <div><small>Luna</small>{{ sol().moon.emoji }} {{ sol().moon.illum }}%</div>
             @if (myRank(); as r) { <div><small>Ranking mes</small>🏆 {{ r }}</div> }
+            } @else {
+              <div><small>Luna</small>{{ sol().moon.emoji }} {{ sol().moon.illum }}%</div>
+              <a class="btn btn-accent btn-sm" routerLink="/login">Crea tu cuenta gratis y guarda tus capturas</a>
+            }
           </div>
         </div>
       </div>
@@ -77,7 +82,7 @@ import { DayStrip, Periods, SunMoon, Timeline, WeatherMetrics } from '../shared/
           <div class="card-title"><h3>🏆 Competición del mes</h3><a routerLink="/competicion" class="small">Ranking</a></div>
           @for (r of top3(); track r.p.username; let i = $index) {
             <div class="row between" style="padding:4px 0"><span>{{ ['🥇','🥈','🥉'][i] }} {{ r.p.avatar }} <b>{{ r.p.name }}</b></span><span class="muted">{{ r.display }}</span></div>
-          } @empty { <p class="muted">Nadie ha pescado este mes todavía. ¡Sé el primero!</p> }
+          } @empty { <p class="muted">@if (auth.user()) { Nadie ha pescado este mes todavía. ¡Sé el primero! } @else { <a routerLink="/competicion">Únete</a> y compite con tus amigos a ver quién pesca más. }</p> }
         </div>
         <div class="card">
           <div class="card-title"><h3>👥 Actividad de la comunidad</h3><a routerLink="/comunidad" class="small">Ver todo</a></div>
@@ -85,7 +90,7 @@ import { DayStrip, Periods, SunMoon, Timeline, WeatherMetrics } from '../shared/
             <a class="row between feed-row" [routerLink]="['/comunidad', f.user.username, f.session.id]">
               <span><span class="avatar sm" style="display:inline-grid">{{ f.user.avatar }}</span> <b>{{ f.user.name }}</b> · {{ f.summary }}</span><span class="muted small">{{ f.date }}</span>
             </a>
-          } @empty { <p class="muted small" style="margin:0">Aún no hay capturas de otros pescadores. ¡Invita a tus amigos!</p> }
+          } @empty { <p class="muted small" style="margin:0">@if (auth.user()) { Aún no hay capturas de otros pescadores. ¡Invita a tus amigos! } @else { <a routerLink="/comunidad">Entra o crea tu cuenta</a> para ver lo que pescan los demás. }</p> }
         </div>
         <div class="card">
           <div class="card-title"><h3>🧠 Tus patrones</h3><a routerLink="/estadisticas" class="small">Ver más</a></div>
@@ -121,7 +126,7 @@ export class HomePage {
   protected loc = this.store.activeLoc;
   protected target = computed(() => this.store.settings().targetSpecies);
   protected targetName = computed(() => (this.target() ? profile(this.target()).name : ''));
-  protected firstName = computed(() => (this.auth.user()?.name || '').split(' ')[0]);
+  protected firstName = computed(() => (this.auth.user()?.name || 'pescador').split(' ')[0]);
 
   protected wx = resource({ params: () => this.loc(), loader: ({ params }) => this.weather.forecast(params) });
   protected fc = computed(() => (this.wx.hasValue() ? buildForecast(this.wx.value(), this.target(), f => this.insights.personalFactor(f)) : null));

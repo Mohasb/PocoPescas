@@ -3,6 +3,7 @@ import { Component, ElementRef, OnDestroy, afterNextRender, effect, inject, inpu
 import { Router } from '@angular/router';
 import * as L from 'leaflet';
 import { PUBLIC_SPOTS } from '../data/species';
+import { AuthService } from '../core/auth.service';
 import { buildForecast, fmtWindow } from '../core/forecast';
 import { InsightsService } from '../core/insights.service';
 import { PhotoService } from '../core/photo.service';
@@ -35,6 +36,7 @@ export class MapPage implements OnDestroy {
   readonly lat = input<string>();
   readonly lng = input<string>();
   protected store = inject(StoreService);
+  private auth = inject(AuthService);
   private ui = inject(UiService);
   private photos = inject(PhotoService);
   private weather = inject(WeatherService);
@@ -132,6 +134,10 @@ export class MapPage implements OnDestroy {
   }
 
   private act(d: DOMStringMap) {
+    if (['save', 'edit'].includes(d['act']!) && !this.auth.isLoggedIn()) {
+      this.router.navigate(['/login'], { queryParams: { redirect: '/mapa', motivo: 'guardar tus spots favoritos' } });
+      return;
+    }
     switch (d['act']) {
       case 'fc': this.store.setActiveLoc({ name: d['name']!, lat: +d['lat']!, lng: +d['lng']!, spotId: d['id'] || null }); this.router.navigateByUrl('/prevision'); break;
       case 'save': this.editing.set({ lat: +d['lat']!, lng: +d['lng']!, name: d['name'] || '', type: d['type'] || 'Escollera' }); break;
