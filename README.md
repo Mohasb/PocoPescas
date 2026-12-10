@@ -4,6 +4,8 @@ Diario de pesca inteligente: registra tus sesiones y capturas, consulta la previ
 
 Hecho con **Angular 22** moderno: componentes *standalone*, **signals** (`signal`, `computed`, `linkedSignal`, `effect`, `resource`), `input()`/`output()`, control flow `@if/@for/@let`, `inject()`, rutas *lazy*, sin zone.js (zoneless) y PWA con `@angular/service-worker`. La web es estática (GitHub Pages) y los datos compartidos viven en **Supabase**.
 
+**Web publicada:** https://mohasb.github.io/PocoPescas/ (entra con `demo` / `demo`) · Desarrollada con ayuda de Claude Code.
+
 ## Funcionalidades
 
 | Sección | Qué hace |
